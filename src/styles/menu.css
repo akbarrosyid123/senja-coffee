@@ -1,0 +1,220 @@
+.menu-section {
+  background: var(--color-white);
+}
+
+.menu-section__heading {
+  max-width: 580px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.menu-section__heading .eyebrow {
+  margin-bottom: 1.1rem;
+}
+
+.menu-section__intro {
+  margin: 1rem 0 0;
+  color: rgb(62 39 35 / 70%);
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+.menu-filters {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.55rem;
+  margin-block: 2.5rem 2rem;
+}
+
+.menu-filter {
+  min-height: 2.75rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid rgb(121 85 72 / 28%);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-brown-dark);
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.menu-filter:hover,
+.menu-filter.is-active {
+  border-color: var(--color-brown-dark);
+  background: var(--color-brown-dark);
+  color: var(--color-white);
+}
+
+.menu-filter:focus-visible,
+.menu-card__order:focus-visible,
+.whatsapp-float:focus-visible {
+  outline: 2px solid var(--color-brown-warm);
+  outline-offset: 3px;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+}
+
+.menu-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgb(62 39 35 / 9%);
+  background: var(--color-cream);
+  transition:
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 35px rgb(62 39 35 / 10%);
+}
+
+.menu-card[hidden] {
+  display: none;
+}
+
+.menu-card__image-wrap {
+  position: relative;
+  overflow: hidden;
+  background: #e9e1d8;
+}
+
+.menu-card__image {
+  width: 100%;
+  aspect-ratio: 1.42;
+  object-fit: cover;
+  transition: transform 450ms ease;
+}
+
+.menu-card:hover .menu-card__image {
+  transform: scale(1.035);
+}
+
+.menu-card__category {
+  position: absolute;
+  top: 0.85rem;
+  left: 0.85rem;
+  padding: 0.45rem 0.65rem;
+  background: rgb(250 247 242 / 94%);
+  color: var(--color-brown-dark);
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.menu-card__content {
+  display: flex;
+  min-height: 6.5rem;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 1rem;
+}
+
+.menu-card__name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(1.05rem, 1.5vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.menu-card__price {
+  margin: 0.5rem 0 0;
+  color: var(--color-brown-warm);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.menu-card__order {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid rgb(62 39 35 / 20%);
+  color: var(--color-brown-dark);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease;
+}
+
+.menu-card__order:hover {
+  border-color: var(--color-brown-dark);
+  background: var(--color-brown-dark);
+  color: var(--color-white);
+}
+
+.whatsapp-float {
+  position: fixed;
+  z-index: 30;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  display: grid;
+  width: 3.75rem;
+  height: 3.75rem;
+  place-items: center;
+  border: 2px solid var(--color-cream);
+  border-radius: 50%;
+  background: #25d366;
+  box-shadow: 0 8px 24px rgb(28 43 33 / 25%);
+  color: var(--color-white);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.whatsapp-float:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 28px rgb(28 43 33 / 32%);
+}
+
+.whatsapp-float svg {
+  width: 1.75rem;
+  height: 1.75rem;
+  fill: currentColor;
+}
+
+@media (min-width: 560px) {
+  .menu-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+}
+
+@media (min-width: 850px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.6rem;
+  }
+}
+
+@media (min-width: 1120px) {
+  .menu-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-card,
+  .menu-card__image,
+  .menu-filter,
+  .menu-card__order,
+  .whatsapp-float {
+    transition-duration: 0.01ms;
+  }
+}

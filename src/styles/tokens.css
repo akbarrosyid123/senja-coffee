@@ -1,0 +1,11 @@
+:root {
+  color-scheme: light;
+
+  --color-brown-dark: #3E2723;
+  --color-brown-warm: #795548;
+  --color-cream: #FAF7F2;
+  --color-white: #FFFFFF;
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Plus Jakarta Sans", Arial, sans-serif;
+}
